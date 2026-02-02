@@ -12,14 +12,19 @@
   </div>
 </body>
 <script>
-  const { reactive } = Vue
+  const { reactive, effect } = Vue
   // console.log('reactive', reactive);
   const obj = reactive({
     name: '张三'
   })
   console.log('obj', obj.name);
+
+  effect(() => {
+    document.querySelector('#app').innerHTML = obj.name
+  })
+
   setTimeout(() => {
     obj.name = '李四'
-  }, 2000)
+  }, 3000)
 </script>
 </html>
